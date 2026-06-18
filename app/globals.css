@@ -1,26 +1,119 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #5f1d21;
+  --secondary: #8b5759;
+  --background: #e5d3c9;
+  --light: #e9e8e6;
+  --white: #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--primary);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", serif;
+}
+
+.font-playfair {
+  font-family: "Playfair Display", serif;
+}
+
+::selection {
+  background: #5f1d21;
+  color: white;
+}
+
+.portfolio-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+  text-stroke: 1px rgba(255, 255, 255, 0.18);
+}
+
+.hero-portrait {
+  border-radius: 240px 240px 10px 10px;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
+}
+
+.section-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(231, 47, 47, 0.22), transparent 32%),
+    linear-gradient(118deg, transparent 0 62%, rgba(231, 47, 47, 0.09) 62% 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* .Input {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 43, 34, 0.25);
+  background: rgba(255, 255, 255, 0.35);
+  padding: 12px 18px;
+  font-size: 13px;
+  outline: none;
+  color: #172b22;
+}
+
+.Input::placeholder {
+  color: rgba(23, 43, 34, 0.55);
+} */
+
+
+/* .InputDark {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 16px 20px;
+  color: white;
+  outline: none;
+}
+
+.InputDark::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+} */
+
+
+.InputLight {
+  width: 100%;
+  border-radius: 999px;
+  border: 1px solid rgba(23, 23, 23, 0.16);
+  background: rgba(23, 23, 23, 0.04);
+  padding: 15px 20px;
+  color: #171717;
+  outline: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.InputLight:focus {
+  border-color: #e72f2f;
+  background: rgba(231, 47, 47, 0.06);
+}
+
+.InputLight::placeholder {
+  color: rgba(23, 23, 23, 0.45);
 }
