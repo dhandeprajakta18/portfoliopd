@@ -12,205 +12,133 @@ import Image from "next/image";
 import { profile } from "./data";
 
 export default function Hero() {
-  const statItems = [
-    ["03", "Projects"],
-    ["02", "Experience"],
-    ["05", "Certificates"],
-  ];
-
   return (
     <section
       id="home"
-      className="relative mx-auto flex min-h-screen max-w-[1500px] items-center justify-center overflow-hidden px-4 pb-16 pt-28"
+      className="section-shell flex min-h-screen items-center pb-16 pt-28 sm:pt-32"
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.9 }}
-        className="relative grid min-h-[78vh] w-full overflow-hidden bg-[#101010] px-5 py-8 shadow-[0_30px_120px_rgba(0,0,0,0.45)] md:px-10 lg:grid-cols-[1.05fr_0.95fr]"
-      >
-        {/* Grid Background */}
+      <div className="relative grid w-full gap-10 lg:grid-cols-[minmax(0,1.04fr)_minmax(360px,0.82fr)] lg:items-center">
         <motion.div
           aria-hidden
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)",
-            backgroundSize: "42px 42px",
-          }}
-          animate={{ backgroundPosition: ["0px 0px", "42px 42px"] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+          initial={{ opacity: 0, rotate: -12, scale: 0.9 }}
+          animate={{ opacity: 1, rotate: -8, scale: 1 }}
+          transition={{ duration: 1.1, ease: "easeOut" }}
+          className="absolute -left-10 top-10 hidden h-48 w-48 border border-white/14 lg:block"
+          style={{ clipPath: "polygon(50% 0, 100% 50%, 50% 100%, 0 50%)" }}
         />
 
-        {/* Red Shape */}
-        <motion.div
-          aria-hidden
-          className="absolute -right-24 top-0 h-full w-[48%] bg-[#E72F2F]"
-          style={{
-            clipPath: "polygon(28% 0, 100% 0, 100% 100%, 0 100%)",
-          }}
-          initial={{ x: 120 }}
-          animate={{ x: 0 }}
-          transition={{ duration: 1.1, delay: 0.25, ease: "easeOut" }}
-        />
+        <div className="relative z-10">
+          <motion.h1
+            initial={{ opacity: 0, y: 34 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.08 }}
+            className="max-w-5xl text-[clamp(3.2rem,11vw,9.8rem)] font-black uppercase leading-[0.82] tracking-normal"
+          >
+            Designer
+            <span className="block text-white/18">Minded</span>
+            Developer
+          </motion.h1>
 
-        {/* Name Background */}
-        <motion.h1
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          className="pointer-events-none absolute left-1/2 top-[38%] w-full -translate-x-1/2 -translate-y-1/2 text-center text-[20vw] font-black uppercase leading-none text-white/5 sm:text-[16vw] lg:text-[180px]"
-        >
-          PRAJAKTA
-        </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mt-8 max-w-2xl text-base leading-8 text-white/68 sm:text-lg"
+          >
+            {profile.summary}
+          </motion.p>
 
-        {/* LEFT SIDE */}
-        <div className="relative z-10 flex flex-col justify-between gap-12 lg:pr-8">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase text-white/70">
-            <span className="rounded-full border border-white/15 px-4 py-2">
-              Full-Stack Developer
-            </span>
-
-            <span className="rounded-full border border-white/15 px-4 py-2">
-              Mumbai, India
-            </span>
-          </div>
-
-          <div>
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="mb-4 text-sm font-black uppercase text-[#E72F2F]"
-            >
-              React • Next.js • JavaScript  • MongoDB
-            </motion.p>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 35 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="text-5xl font-black uppercase leading-[0.9] text-white sm:text-7xl lg:text-[100px]"
-            >
-              Building
-              <br />
-              Modern Web
-              <br />
-              Experiences
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="mt-6 max-w-2xl text-base leading-8 text-white/70"
-            >
-              Full-Stack Web Developer experienced in building responsive web
-              applications using React.js, Next.js, JavaScript, Spring Boot,
-              and MongoDB. Passionate about creating scalable, user-friendly
-              digital products.
-            </motion.p>
-          </div>
-
-          {/* Buttons */}
-          <div className="flex flex-wrap items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-[#E72F2F] px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-[#171717]"
+              className="group inline-flex items-center gap-2 bg-[#f04444] px-6 py-4 text-sm font-black uppercase text-white transition hover:-translate-y-1 hover:bg-white hover:text-[#111318]"
             >
-              View Projects
-              <ArrowDownRight size={18} />
+              View Work
+              <ArrowDownRight
+                size={18}
+                className="transition group-hover:translate-x-1 group-hover:translate-y-1"
+              />
             </a>
-
             <a
-              href="/resume.pdf"
+              href={profile.resume}
               target="_blank"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white transition hover:border-[#E72F2F]"
+              className="inline-flex items-center gap-2 border border-white/18 px-6 py-4 text-sm font-black uppercase text-white transition hover:-translate-y-1 hover:border-[#f04444] hover:text-[#f04444]"
             >
               Resume
               <Download size={18} />
             </a>
-
             <a
-              href="https://github.com/dhandeprajakta18"
+              href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white hover:border-[#E72F2F]"
+              className="inline-flex h-12 w-12 items-center justify-center border border-white/14 text-white transition hover:-translate-y-1 hover:border-[#f04444] hover:text-[#f04444]"
+              aria-label="GitHub"
             >
-              <GitBranch size={18} />
+              <GitBranch size={19} />
             </a>
-
             <a
-              href="https://linkedin.com/in/prajakta-dhande-167357320"
+              href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white hover:border-[#E72F2F]"
+              className="inline-flex h-12 w-12 items-center justify-center border border-white/14 text-white transition hover:-translate-y-1 hover:border-[#f04444] hover:text-[#f04444]"
+              aria-label="LinkedIn"
             >
-              <Link2 size={18} />
+              <Link2 size={19} />
             </a>
-
             <a
-              href="mailto:dhandeprajakta123@gmail.com"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white hover:border-[#E72F2F]"
+              href={`mailto:${profile.email}`}
+              className="inline-flex h-12 w-12 items-center justify-center border border-white/14 text-white transition hover:-translate-y-1 hover:border-[#f04444] hover:text-[#f04444]"
+              aria-label="Email"
             >
-              <Mail size={18} />
+              <Mail size={19} />
             </a>
-          </div>
-
-          {/* Contact Info */}
-          <div className="flex flex-col gap-1 text-sm">
-            <h3 className="font-bold text-white">
-              Prajakta Dhande
-            </h3>
-
-            <a
-              href="mailto:dhandeprajakta123@gmail.com"
-              className="text-white/60 hover:text-[#E72F2F]"
-            >
-              dhandeprajakta123@gmail.com
-            </a>
-          </div>
-        </div>
-
-        {/* RIGHT SIDE */}
-        <div className="relative z-10 mt-12 flex items-end justify-center lg:mt-0">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1 }}
-            className="relative w-full max-w-[430px] overflow-hidden bg-white"
-          >
-            <div className="absolute inset-x-0 top-0 z-10 h-16 bg-[#E72F2F]" />
-
-            <div className="relative pt-12">
-              <div className="relative h-[350px] sm:h-[520px]">
-                <Image
-                  src="/image/portfoliohero.png"
-                  alt="Prajakta Dhande"
-                  fill
-                  priority
-                  className="object-cover object-top"
-                />
-              </div>
-
-              <div className="absolute bottom-5 left-5 right-5 grid grid-cols-3 gap-2">
-                {statItems.map(([value, label]) => (
-                  <div
-                    key={label}
-                    className="rounded-full bg-[#101010]/85 px-4 py-3 text-center text-white backdrop-blur"
-                  >
-                    <p className="text-2xl font-black">{value}</p>
-
-                    <p className="mt-1 text-[10px] font-bold uppercase text-white/60">
-                      {label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </motion.div>
         </div>
-      </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, x: 46, rotate: 3 }}
+          animate={{ opacity: 1, x: 0, rotate: 0 }}
+          transition={{ duration: 0.9, delay: 0.18, ease: "easeOut" }}
+          className="relative z-10 mx-auto flex min-h-[520px] w-full max-w-[560px] items-end justify-center sm:min-h-[700px]"
+        >
+          {/* <div
+            className="absolute bottom-8 left-1/2 h-[72%] w-[86%] -translate-x-1/2 rounded-[50%] bg-[#f04444]/24 blur-3xl"
+            aria-hidden
+          /> */}
+          <motion.div
+            aria-hidden
+            animate={{ y: [0, -16, 0], rotate: [-7, -4, -7] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute left-4 top-16 h-28 w-28 border border-white/16 bg-white/[0.04] backdrop-blur"
+            style={{ clipPath: "polygon(50% 0, 100% 50%, 50% 100%, 0 50%)" }}
+          />
+          <motion.div
+            aria-hidden
+            animate={{ y: [0, 18, 0], rotate: [10, 14, 10] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute bottom-28 right-0 h-24 w-24 bg-[#f04444]"
+            style={{ clipPath: "polygon(50% 0, 100% 100%, 0 100%)" }}
+          />
+          {/* <div className="absolute bottom-10 h-[58%] w-[88%] bg-white/8 backdrop-blur-sm" /> */}
+          {/* <div className="absolute bottom-3 h-20 w-[78%] rounded-[50%] bg-black/40 blur-2xl" /> */}
+
+          <div className="relative h-[500px] w-full sm:h-[700px]">
+            <Image
+  src="/image/portfoliohero.png"
+  alt="Prajakta Dhande"
+  fill
+  priority
+  sizes="(min-width: 1024px) 42vw, 92vw"
+  className="object-contain object-bottom"
+/>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

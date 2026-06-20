@@ -2,12 +2,11 @@
 
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { GitBranch, Link2, Mail, Phone } from "lucide-react";
+import { GitBranch, Link2, Mail, Phone, Send } from "lucide-react";
 import { profile } from "./data";
 
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
-
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -19,7 +18,6 @@ export default function Contact() {
     try {
       setLoading(true);
 
-      // Email to you
       await emailjs.sendForm(
         "service_boq3wnz",
         "template_96x34yo",
@@ -27,7 +25,6 @@ export default function Contact() {
         "itB-Q3s69DisZ8hDI"
       );
 
-      // Auto reply to visitor
       await emailjs.sendForm(
         "service_boq3wnz",
         "template_nzqd08g",
@@ -46,48 +43,30 @@ export default function Contact() {
   };
 
   const contactLinks = [
-    {
-      label: profile.email,
-      href: `mailto:${profile.email}`,
-      icon: Mail,
-    },
+    { label: profile.email, href: `mailto:${profile.email}`, icon: Mail },
     {
       label: profile.phone,
       href: `tel:${profile.phone.replace(/\s/g, "")}`,
       icon: Phone,
     },
-    {
-      label: profile.githubLabel,
-      href: profile.github,
-      icon: GitBranch,
-    },
-    {
-      label: profile.linkedinLabel,
-      href: profile.linkedin,
-      icon: Link2,
-    },
+    { label: profile.githubLabel, href: profile.github, icon: GitBranch },
+    { label: profile.linkedinLabel, href: profile.linkedin, icon: Link2 },
   ];
 
   return (
-    <section id="contact" className="px-5 pb-24 pt-10">
-      <div className="mx-auto max-w-[1300px] border-t border-white/14 pt-12">
-        <div className="grid gap-10 bg-[#FAFAFA] p-8 text-[#171717] md:grid-cols-[1.05fr_0.95fr] md:p-12">
-          {/* LEFT */}
-          <div>
-            <p className="mb-5 text-sm font-black uppercase text-[#E72F2F]">
-              Contact
-            </p>
-
-            <h2 className="text-5xl font-black uppercase leading-none md:text-7xl">
-              Let’s Work <br /> Together
+    <section id="contact" className="relative z-10 px-4 pb-24 pt-12 md:pb-32">
+      <div className="section-shell overflow-hidden bg-[#f7f3ec] text-[#111318]">
+        <div className="grid gap-0 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative min-h-[520px] bg-[#111318] p-6 text-white md:p-10">
+            <h2 className="text-[clamp(3rem,8vw,7rem)] font-black uppercase leading-[0.86]">
+              Let&apos;s build something polished.
             </h2>
-
-            <p className="mt-6 max-w-md text-sm leading-7 text-[#171717]/65">
+            <p className="mt-7 max-w-md text-base leading-8 text-white/62">
               Open to full-stack development projects, frontend work,
               portfolio websites and modern web application opportunities.
             </p>
 
-            <div className="mt-8 grid gap-0 border-t border-[#171717]/10">
+            <div className="mt-10 grid gap-0 border-t border-white/12">
               {contactLinks.map((item) => {
                 const Icon = item.icon;
 
@@ -95,85 +74,77 @@ export default function Contact() {
                   <a
                     key={item.href}
                     href={item.href}
-                    target={
-                      item.href.startsWith("http")
-                        ? "_blank"
-                        : undefined
-                    }
-                    rel={
-                      item.href.startsWith("http")
-                        ? "noreferrer"
-                        : undefined
-                    }
-                    className="flex items-center gap-3 border-b border-[#171717]/10 py-4 text-sm font-bold text-[#171717]/72 transition hover:text-[#E72F2F]"
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noreferrer" : undefined}
+                    className="flex items-center gap-3 border-b border-white/12 py-4 text-sm font-bold text-white/70 transition hover:text-[#f04444]"
                   >
                     <Icon size={18} />
-                    {item.label}
+                    <span className="min-w-0 break-words">{item.label}</span>
                   </a>
                 );
               })}
             </div>
           </div>
 
-          {/* RIGHT */}
           <form
-  ref={formRef}
-  onSubmit={sendEmail}
-  className="space-y-5 md:pt-8"
->
-  <div>
-    <label className="mb-2 block text-xs font-black uppercase tracking-wider text-[#171717]/60">
-      Your Name
-    </label>
-    <input
-      name="user_name"
-      placeholder="John Doe"
-      required
-      className="w-full rounded-2xl border border-[#171717]/10 bg-white px-5 py-4 text-sm outline-none transition-all duration-300 focus:border-[#E72F2F] focus:ring-4 focus:ring-[#E72F2F]/10"
-    />
-  </div>
+            ref={formRef}
+            onSubmit={sendEmail}
+            className="space-y-5 p-6 md:p-10"
+          >
+            <div>
+              <label className="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-[#111318]/58">
+                Your Name
+              </label>
+              <input
+                name="user_name"
+                placeholder="John Doe"
+                required
+                className="w-full border border-[#111318]/14 bg-white px-5 py-4 text-sm outline-none transition focus:border-[#f04444] focus:ring-4 focus:ring-[#f04444]/10"
+              />
+            </div>
 
-  <div>
-    <label className="mb-2 block text-xs font-black uppercase tracking-wider text-[#171717]/60">
-      Email Address
-    </label>
-    <input
-      name="user_email"
-      type="email"
-      placeholder="john@example.com"
-      required
-      className="w-full rounded-2xl border border-[#171717]/10 bg-white px-5 py-4 text-sm outline-none transition-all duration-300 focus:border-[#E72F2F] focus:ring-4 focus:ring-[#E72F2F]/10"
-    />
-  </div>
+            <div>
+              <label className="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-[#111318]/58">
+                Email Address
+              </label>
+              <input
+                name="user_email"
+                type="email"
+                placeholder="john@example.com"
+                required
+                className="w-full border border-[#111318]/14 bg-white px-5 py-4 text-sm outline-none transition focus:border-[#f04444] focus:ring-4 focus:ring-[#f04444]/10"
+              />
+            </div>
 
-  <div>
-    <label className="mb-2 block text-xs font-black uppercase tracking-wider text-[#171717]/60">
-      Message
-    </label>
-    <textarea
-      name="message"
-      placeholder="Tell me about your project..."
-      required
-      className="min-h-[180px] w-full resize-none rounded-2xl border border-[#171717]/10 bg-white px-5 py-4 text-sm outline-none transition-all duration-300 focus:border-[#E72F2F] focus:ring-4 focus:ring-[#E72F2F]/10"
-    />
-  </div>
+            <div>
+              <label className="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-[#111318]/58">
+                Message
+              </label>
+              <textarea
+                name="message"
+                placeholder="Tell me about your project..."
+                required
+                className="min-h-[190px] w-full resize-none border border-[#111318]/14 bg-white px-5 py-4 text-sm outline-none transition focus:border-[#f04444] focus:ring-4 focus:ring-[#f04444]/10"
+              />
+            </div>
 
-  <button
-    type="submit"
-    disabled={loading}
-    className="group flex items-center justify-center rounded-full bg-[#E72F2F] px-8 py-4 text-sm font-black uppercase tracking-wide text-white transition-all duration-300 hover:scale-[1.02] hover:bg-[#171717] disabled:cursor-not-allowed disabled:opacity-70"
-  >
-    {loading ? "Sending..." : "Send Message"}
-  </button>
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex w-full items-center justify-center gap-2 bg-[#f04444] px-8 py-4 text-sm font-black uppercase tracking-wide text-white transition hover:-translate-y-1 hover:bg-[#111318] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+            >
+              {loading ? "Sending..." : "Send Message"}
+              <Send size={17} />
+            </button>
 
-  {success && (
-    <div className="rounded-2xl border border-green-200 bg-green-50 p-4">
-      <p className="text-sm font-medium text-green-700">
-        ✅ Thank you! Your message has been sent successfully.
-      </p>
-    </div>
-  )}
-</form>
+            {success && (
+              <div className="border border-emerald-200 bg-emerald-50 p-4">
+                <p className="text-sm font-medium text-emerald-700">
+                  Thank you. Your message has been sent successfully.
+                </p>
+              </div>
+            )}
+          </form>
         </div>
       </div>
     </section>

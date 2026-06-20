@@ -5,9 +5,9 @@ import { marqueeItems } from "./data";
 
 export default function Marquee() {
   return (
-    <section className="w-full overflow-hidden border-y border-white/10 bg-[#FAFAFA]">
+    <section className="relative z-10 w-full overflow-hidden border-y border-white/10 bg-[#f7f3ec]">
       <motion.div
-        className="flex whitespace-nowrap py-4 text-base font-black uppercase text-[#171717]"
+        className="flex whitespace-nowrap py-4 text-base font-black uppercase text-[#111318]"
         animate={{ x: ["0%", "-50%"] }}
         transition={{
           duration: 24,
@@ -17,7 +17,8 @@ export default function Marquee() {
       >
         {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
           <span key={i} className="mx-8 flex items-center gap-3">
-            ✦ {item}
+            <span className="h-2 w-2 bg-[#f04444]" />
+            {item}
           </span>
         ))}
       </motion.div>

@@ -9,7 +9,12 @@ import Contact from "@/components/portfolio/Contact";
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#171717] text-[#FAFAFA]">
+    <main className="relative min-h-screen overflow-x-clip bg-[#0f1115] text-[#FAFAFA]">
+      <div className="site-ambient" aria-hidden>
+        <span />
+        <span />
+        <span />
+      </div>
       <FloatingNav />
       <Hero />
       <Marquee />

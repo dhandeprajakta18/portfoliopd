@@ -2,11 +2,13 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #5f1d21;
-  --secondary: #8b5759;
-  --background: #e5d3c9;
+  --primary: #f04444;
+  --secondary: #9ca3af;
+  --background: #0f1115;
   --light: #e9e8e6;
   --white: #ffffff;
+  --ink: #111318;
+  --paper: #f7f3ec;
 }
 
 * {
@@ -19,8 +21,8 @@ html {
 
 body {
   background: var(--background);
-  color: var(--primary);
-  font-family: "Inter", sans-serif;
+  color: var(--white);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
   overflow-x: hidden;
 }
 
@@ -33,14 +35,84 @@ body {
 }
 
 ::selection {
-  background: #5f1d21;
+  background: #f04444;
   color: white;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, rgba(240, 68, 68, 0.14), transparent 28%),
+    radial-gradient(circle at 85% 14%, rgba(58, 134, 255, 0.16), transparent 30%),
+    radial-gradient(circle at 8% 72%, rgba(255, 190, 92, 0.12), transparent 30%),
+    #0f1115;
+}
+
+.site-ambient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+  animation: grid-drift 22s linear infinite;
+}
+
+.site-ambient span {
+  position: absolute;
+  display: block;
+  width: clamp(280px, 38vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  filter: blur(42px);
+  opacity: 0.38;
+  mix-blend-mode: screen;
+  animation: float-field 16s ease-in-out infinite alternate;
+}
+
+.site-ambient span:nth-child(1) {
+  left: -10%;
+  top: 12%;
+  background: rgba(240, 68, 68, 0.42);
+}
+
+.site-ambient span:nth-child(2) {
+  right: -12%;
+  top: 34%;
+  background: rgba(45, 121, 255, 0.34);
+  animation-delay: -6s;
+}
+
+.site-ambient span:nth-child(3) {
+  bottom: -18%;
+  left: 36%;
+  background: rgba(247, 176, 86, 0.32);
+  animation-delay: -10s;
+}
+
+.section-shell {
+  position: relative;
+  z-index: 1;
+  margin-inline: auto;
+  width: min(100% - 32px, 1320px);
 }
 
 .portfolio-outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
-  text-stroke: 1px rgba(255, 255, 255, 0.18);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  text-stroke: 1px rgba(255, 255, 255, 0.16);
 }
 
 .hero-portrait {
@@ -54,8 +126,37 @@ body {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 82% 18%, rgba(231, 47, 47, 0.22), transparent 32%),
-    linear-gradient(118deg, transparent 0 62%, rgba(231, 47, 47, 0.09) 62% 100%);
+    radial-gradient(circle at 82% 18%, rgba(240, 68, 68, 0.22), transparent 32%),
+    linear-gradient(118deg, transparent 0 62%, rgba(240, 68, 68, 0.09) 62% 100%);
+}
+
+.reveal-line {
+  overflow: hidden;
+}
+
+.soft-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(22px);
+}
+
+@keyframes float-field {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(7%, -5%, 0) scale(1.12);
+  }
+}
+
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 64px 64px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

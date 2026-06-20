@@ -1,6 +1,6 @@
 export const marqueeItems = [
-  "Full-Stack Developer",
-  "Web Developer",
+  "Full-Stack Web Developer",
+  "Responsive UI",
   "React.js",
   "Next.js",
   "Tailwind CSS",
@@ -14,7 +14,7 @@ export const marqueeItems = [
 
 export const profile = {
   name: "Prajakta Dhande",
-  role: "Web Developer",
+  role: "Full-Stack Web Developer",
   location: "Mumbai, Maharashtra",
   phone: "+91 9156607486",
   email: "dhandeprajakta123@gmail.com",
@@ -24,8 +24,14 @@ export const profile = {
   linkedinLabel: "prajakta-dhande-167357320",
   resume: "/Prajakta-Dhande-Resume.pdf",
   summary:
-    "Full-Stack Web Developer experienced in building responsive web applications using React.js, Next.js, JavaScript, Spring Boot, and MongoDB. Skilled in frontend development, REST API integration, database management, performance optimization, and Agile development. Passionate about creating scalable, user-friendly web solutions.",
+    "Full-Stack Web Developer focused on polished, responsive web applications using React.js, Next.js, JavaScript, Spring Boot, MongoDB and MySQL. I turn clean UI systems, reusable components and REST API integrations into user-friendly products that feel fast and professional.",
 };
+
+export const metrics = [
+  { value: "03", label: "Live Projects" },
+  { value: "02", label: "Roles & Training" },
+  { value: "05", label: "Certifications" },
+];
 
 export const stackCards = [
   {
@@ -55,18 +61,21 @@ export const projects = [
     title: "BioPeptide",
     stack: "Next.js, React.js, MongoDB",
     href: "https://www.bio-peptides.com/",
+    category: "Pharma Commerce",
     text: "Built a pharmaceutical e-commerce platform with responsive UI, product search, filtering, REST API integration and MongoDB. Improved maintainability through reusable components.",
   },
   {
     title: "Ivexia",
     stack: "React.js, Tailwind CSS, MongoDB",
     href: "https://www.ivexiapharma.com/",
+    category: "Product Website",
     text: "Developed a responsive pharmaceutical e-commerce website with dynamic product pages, mobile-friendly layouts and optimized UI design for better usability.",
   },
   {
     title: "Nova Techsciences",
     stack: "Next.js, React.js, Tailwind CSS",
     href: "http://novatechscience.com/",
+    category: "Corporate Website",
     text: "Developed and maintained the official corporate website for a digital marketing agency with service pages, contact forms, SEO-friendly structure and performance-focused UI.",
   },
 ];
