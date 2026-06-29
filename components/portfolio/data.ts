@@ -22,7 +22,8 @@ export const profile = {
   githubLabel: "dhandeprajakta18",
   linkedin: "https://www.linkedin.com/in/prajakta-dhande-167357320/",
   linkedinLabel: "prajakta-dhande-167357320",
-  resume: "/Prajakta-Dhande-Resume.pdf",
+  resume:
+    "https://drive.google.com/file/d/1SH6tXG4XVyXMG7whqCYPuCe-EVW3LU16/view?usp=drive_link",
   summary:
     "Full-Stack Web Developer focused on polished, responsive web applications using React.js, Next.js, JavaScript, Spring Boot, MongoDB and MySQL. I turn clean UI systems, reusable components and REST API integrations into user-friendly products that feel fast and professional.",
 };

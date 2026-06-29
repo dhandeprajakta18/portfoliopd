@@ -24,6 +24,7 @@ export default function Resume() {
             <a
               href={profile.resume}
               target="_blank"
+              rel="noreferrer"
               className="mt-8 inline-flex items-center gap-2 bg-white px-6 py-4 text-sm font-black uppercase text-[#111318] transition hover:-translate-y-1 hover:bg-[#f04444] hover:text-white"
             >
               Download Resume

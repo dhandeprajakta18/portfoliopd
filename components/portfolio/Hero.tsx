@@ -67,6 +67,7 @@ export default function Hero() {
             <a
               href={profile.resume}
               target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-2 border border-white/18 px-6 py-4 text-sm font-black uppercase text-white transition hover:-translate-y-1 hover:border-[#f04444] hover:text-[#f04444]"
             >
               Resume
