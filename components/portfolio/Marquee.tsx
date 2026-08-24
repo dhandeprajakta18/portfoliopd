@@ -1,27 +1,46 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Asterisk } from "lucide-react";
 import { marqueeItems } from "./data";
 
 export default function Marquee() {
+  const [paused, setPaused] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+  const tickerItems = [...marqueeItems, ...marqueeItems];
+
   return (
-    <section className="relative z-10 w-full overflow-hidden border-y border-white/10 bg-[#f7f3ec]">
-      <motion.div
-        className="flex whitespace-nowrap py-4 text-base font-black uppercase text-[#111318]"
-        animate={{ x: ["0%", "-50%"] }}
-        transition={{
-          duration: 24,
-          repeat: Infinity,
-          ease: "linear",
-        }}
+    <section className="relative z-10 overflow-hidden border-y border-[#171111] bg-[#861c21] py-4 text-[#fffdf9] sm:py-5">
+      <p className="sr-only">
+        Skills and focus areas: {marqueeItems.join(", ")}.
+      </p>
+      <div
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+        className="overflow-hidden"
       >
-        {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
-          <span key={i} className="mx-8 flex items-center gap-3">
-            <span className="h-2 w-2 bg-[#f04444]" />
-            {item}
-          </span>
-        ))}
-      </motion.div>
+        <motion.div
+          aria-hidden
+          animate={
+            paused || shouldReduceMotion ? { x: "0%" } : { x: ["0%", "-50%"] }
+          }
+          transition={{ duration: 31, repeat: Infinity, ease: "linear" }}
+          className="flex w-max items-center whitespace-nowrap"
+        >
+          {tickerItems.map((item, index) => (
+            <span
+              key={`${item}-${index}`}
+              className="display-type mx-5 inline-flex items-center gap-5 text-2xl leading-none sm:mx-8 sm:text-4xl"
+            >
+              <Asterisk size={18} className="text-[#e7b43e]" />
+              {item}
+            </span>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 }

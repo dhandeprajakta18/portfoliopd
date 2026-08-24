@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { GitBranch, Link2, Mail, Phone, Send } from "lucide-react";
+import { ArrowUpRight, GitBranch, Link2, Mail, Phone, Send } from "lucide-react";
+import { motion } from "framer-motion";
 import { profile } from "./data";
 
 export default function Contact() {
@@ -10,13 +11,14 @@ export default function Contact() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const sendEmail = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const sendEmail = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
     if (!formRef.current) return;
 
     try {
       setLoading(true);
+      setSuccess(false);
 
       await emailjs.sendForm(
         "service_boq3wnz",
@@ -36,7 +38,7 @@ export default function Contact() {
       formRef.current.reset();
     } catch (error) {
       console.error(error);
-      alert("Failed to send message.");
+      alert("Failed to send message. Please try again or email me directly.");
     } finally {
       setLoading(false);
     }
@@ -49,102 +51,136 @@ export default function Contact() {
       href: `tel:${profile.phone.replace(/\s/g, "")}`,
       icon: Phone,
     },
-    { label: profile.githubLabel, href: profile.github, icon: GitBranch },
-    { label: profile.linkedinLabel, href: profile.linkedin, icon: Link2 },
+    { label: "GitHub", href: profile.github, icon: GitBranch },
+    { label: "LinkedIn", href: profile.linkedin, icon: Link2 },
   ];
 
   return (
-    <section id="contact" className="relative z-10 px-4 pb-24 pt-12 md:pb-32">
-      <div className="section-shell overflow-hidden bg-[#f7f3ec] text-[#111318]">
-        <div className="grid gap-0 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="relative min-h-[520px] bg-[#111318] p-6 text-white md:p-10">
-            <h2 className="text-[clamp(3rem,8vw,7rem)] font-black uppercase leading-[0.86]">
-              Let&apos;s build something polished.
+    <section id="contact" className="relative z-10 overflow-hidden bg-[#171111] py-20 text-[#fffdf9] sm:py-28 lg:py-32">
+      <div className="absolute -left-24 top-16 h-80 w-80 rounded-full border border-[#fffdf9]/12" aria-hidden />
+      <div className="absolute bottom-[-8rem] right-[-5rem] h-96 w-96 rounded-full border border-[#861c21]" aria-hidden />
+      <div className="section-shell">
+        <div className="grid gap-12 lg:grid-cols-[0.83fr_1.17fr] lg:gap-16">
+          <motion.div
+            initial={{ opacity: 1, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.24 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10"
+          >
+            <p className="paper-label text-[#e7b43e]">Start a conversation</p>
+            <h2 className="display-type mt-5 max-w-2xl text-[clamp(3.4rem,7vw,7.2rem)] leading-[0.81]">
+              Let&apos;s make something worth remembering.
             </h2>
-            <p className="mt-7 max-w-md text-base leading-8 text-white/62">
-              Open to full-stack development projects, frontend work,
-              portfolio websites and modern web application opportunities.
+            <p className="mt-7 max-w-lg text-base leading-8 text-[#fffdf9]/68">
+              Have a website, product idea, or frontend opportunity in mind?
+              I&apos;d love to hear the shape of it.
             </p>
 
-            <div className="mt-10 grid gap-0 border-t border-white/12">
+            <div className="mt-10 border-y border-[#fffdf9]/18">
               {contactLinks.map((item) => {
                 const Icon = item.icon;
+                const external = item.href.startsWith("http");
 
                 return (
                   <a
                     key={item.href}
                     href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.href.startsWith("http") ? "noreferrer" : undefined}
-                    className="flex items-center gap-3 border-b border-white/12 py-4 text-sm font-bold text-white/70 transition hover:text-[#f04444]"
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noreferrer" : undefined}
+                    className="group flex items-center justify-between gap-4 border-b border-[#fffdf9]/18 py-4 text-sm font-bold text-[#fffdf9]/78 transition last:border-b-0 hover:pl-2 hover:text-[#e7b43e]"
                   >
-                    <Icon size={18} />
-                    <span className="min-w-0 break-words">{item.label}</span>
+                    <span className="flex min-w-0 items-center gap-3">
+                      <Icon size={18} className="shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <ArrowUpRight size={17} className="shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </a>
                 );
               })}
             </div>
-          </div>
+          </motion.div>
 
-          <form
+          <motion.form
             ref={formRef}
             onSubmit={sendEmail}
-            className="space-y-5 p-6 md:p-10"
+            initial={{ opacity: 1, y: 35, rotate: 1.2 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            viewport={{ once: true, amount: 0.24 }}
+            transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="paper-card p-6 text-[#171111] sm:p-8 lg:p-10"
           >
-            <div>
-              <label className="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-[#111318]/58">
-                Your Name
-              </label>
-              <input
-                name="user_name"
-                placeholder="John Doe"
-                required
-                className="w-full border border-[#111318]/14 bg-white px-5 py-4 text-sm outline-none transition focus:border-[#f04444] focus:ring-4 focus:ring-[#f04444]/10"
-              />
-            </div>
-
-            <div>
-              <label className="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-[#111318]/58">
-                Email Address
-              </label>
-              <input
-                name="user_email"
-                type="email"
-                placeholder="john@example.com"
-                required
-                className="w-full border border-[#111318]/14 bg-white px-5 py-4 text-sm outline-none transition focus:border-[#f04444] focus:ring-4 focus:ring-[#f04444]/10"
-              />
-            </div>
-
-            <div>
-              <label className="mb-2 block text-xs font-black uppercase tracking-[0.18em] text-[#111318]/58">
-                Message
-              </label>
-              <textarea
-                name="message"
-                placeholder="Tell me about your project..."
-                required
-                className="min-h-[190px] w-full resize-none border border-[#111318]/14 bg-white px-5 py-4 text-sm outline-none transition focus:border-[#f04444] focus:ring-4 focus:ring-[#f04444]/10"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex w-full items-center justify-center gap-2 bg-[#f04444] px-8 py-4 text-sm font-black uppercase tracking-wide text-white transition hover:-translate-y-1 hover:bg-[#111318] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
-            >
-              {loading ? "Sending..." : "Send Message"}
-              <Send size={17} />
-            </button>
-
-            {success && (
-              <div className="border border-emerald-200 bg-emerald-50 p-4">
-                <p className="text-sm font-medium text-emerald-700">
-                  Thank you. Your message has been sent successfully.
-                </p>
+            <div className="relative z-10">
+              <div className="flex items-start justify-between gap-5 border-b border-[#171111]/18 pb-6">
+                <div>
+                  <p className="paper-label text-[#861c21]">Project enquiry</p>
+                  <h3 className="display-type mt-3 text-3xl leading-none">Tell me what&apos;s on your mind.</h3>
+                </div>
+                <span className="display-type text-4xl leading-none text-[#861c21]/28">07</span>
               </div>
-            )}
-          </form>
+
+              <div className="mt-7 grid gap-5">
+                <label className="block">
+                  <span className="mb-2 block text-[0.64rem] font-black uppercase tracking-[0.16em] text-[#171111]/60">
+                    Your name
+                  </span>
+                  <input
+                    name="user_name"
+                    placeholder="John Doe"
+                    required
+                    className="w-full border-b border-[#171111]/28 bg-transparent px-0 py-3 text-base outline-none transition placeholder:text-[#171111]/38 focus:border-[#861c21]"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="mb-2 block text-[0.64rem] font-black uppercase tracking-[0.16em] text-[#171111]/60">
+                    Email address
+                  </span>
+                  <input
+                    name="user_email"
+                    type="email"
+                    placeholder="john@example.com"
+                    required
+                    className="w-full border-b border-[#171111]/28 bg-transparent px-0 py-3 text-base outline-none transition placeholder:text-[#171111]/38 focus:border-[#861c21]"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="mb-2 block text-[0.64rem] font-black uppercase tracking-[0.16em] text-[#171111]/60">
+                    Your message
+                  </span>
+                  <textarea
+                    name="message"
+                    placeholder="Tell me about your project, team, or idea..."
+                    required
+                    className="min-h-40 w-full resize-y border border-[#171111]/20 bg-[#f5efe6] p-4 text-base outline-none transition placeholder:text-[#171111]/38 focus:border-[#861c21]"
+                  />
+                </label>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="inline-flex items-center gap-2 bg-[#861c21] px-6 py-4 text-xs font-black uppercase tracking-[0.12em] text-[#fffdf9] transition hover:-translate-y-1 hover:bg-[#171111] disabled:cursor-not-allowed disabled:opacity-70"
+                >
+                  {loading ? "Sending..." : "Send your message"}
+                  <Send size={16} />
+                </button>
+                <p className="text-xs leading-5 text-[#171111]/54">I&apos;ll get back to you as soon as I can.</p>
+              </div>
+
+              {success && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="mt-5 border border-emerald-700/20 bg-emerald-50 p-4 text-sm font-medium text-emerald-800"
+                >
+                  Thank you — your message has been sent successfully.
+                </p>
+              )}
+            </div>
+          </motion.form>
         </div>
       </div>
     </section>

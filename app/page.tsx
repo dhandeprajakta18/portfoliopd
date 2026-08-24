@@ -6,23 +6,26 @@ import StackCards from "@/components/portfolio/StackCards";
 import Resume from "@/components/portfolio/Resume";
 import Projects from "@/components/portfolio/Projects";
 import Contact from "@/components/portfolio/Contact";
+import MotionProvider from "@/components/portfolio/MotionProvider";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-clip bg-[#0f1115] text-[#FAFAFA]">
+    <main className="relative min-h-screen overflow-x-clip bg-[#f5efe6] text-[#171111]">
       <div className="site-ambient" aria-hidden>
         <span />
         <span />
         <span />
       </div>
-      <FloatingNav />
-      <Hero />
-      <Marquee />
-      <About />
-      <StackCards />
-      <Resume />
-      <Projects />
-      <Contact />
+      <MotionProvider>
+        <FloatingNav />
+        <Hero />
+        <Marquee />
+        <About />
+        <StackCards />
+        <Resume />
+        <Projects />
+        <Contact />
+      </MotionProvider>
     </main>
   );
 }
