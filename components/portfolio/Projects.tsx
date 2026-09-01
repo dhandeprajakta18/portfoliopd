@@ -25,7 +25,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.18 }}
           transition={{ duration: 0.66, ease }}
-          className="film-panel grid gap-7 p-6 sm:p-8 lg:grid-cols-[0.88fr_0.92fr] lg:items-end lg:p-10"
+          className="film-panel grid grid-cols-1 gap-7 p-6 sm:p-8 lg:grid-cols-[0.88fr_0.92fr] lg:items-end lg:p-10"
         >
           <div>
             <p className="paper-label text-[#861b17]">A few things I&apos;ve made</p>
@@ -40,7 +40,7 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => {
             const theme = projectThemes[index % projectThemes.length];
 

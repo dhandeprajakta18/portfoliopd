@@ -72,7 +72,7 @@ export default function Contact() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_28%,rgba(134,27,23,0.38),transparent_24rem)]" aria-hidden />
 
       <div className="section-shell">
-        <div className="relative grid gap-10 lg:grid-cols-[0.83fr_1.17fr] lg:gap-16">
+        <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-[0.83fr_1.17fr] lg:gap-16">
           <motion.div
             initial={reveal}
             whileInView={{ opacity: 1, y: 0 }}

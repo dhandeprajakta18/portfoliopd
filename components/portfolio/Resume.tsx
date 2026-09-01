@@ -13,7 +13,7 @@ export default function Resume() {
   return (
     <section id="experience" className="relative z-10 py-16 sm:py-24 lg:py-28">
       <div className="section-shell">
-        <div className="grid gap-7 lg:grid-cols-[0.76fr_1.24fr] lg:gap-12">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.76fr_1.24fr] lg:gap-12">
           <motion.div
             initial={reveal}
             whileInView={{ opacity: 1, y: 0 }}
@@ -108,7 +108,7 @@ export default function Resume() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.14 }}
                     transition={{ duration: 0.55, delay: index * 0.05, ease }}
-                    className="group grid gap-6 border-b border-[#151311]/18 py-8 last:border-b-0 md:grid-cols-[0.28fr_0.72fr] md:gap-8"
+                    className="group grid grid-cols-1 gap-6 border-b border-[#151311]/18 py-8 last:border-b-0 md:grid-cols-[0.28fr_0.72fr] md:gap-8"
                   >
                     <div>
                       <p className="paper-label text-[#861b17]">{item.type}</p>

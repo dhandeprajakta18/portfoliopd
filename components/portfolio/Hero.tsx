@@ -18,7 +18,7 @@ export default function Hero() {
     >
       <div className="section-shell">
         <div className="film-panel px-5 py-7 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(340px,0.78fr)] lg:items-center lg:gap-14">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(340px,0.78fr)] lg:items-center lg:gap-14">
             <div className="relative order-2 lg:order-1">
               <motion.p
                 initial={reveal}

@@ -31,7 +31,7 @@ export default function About() {
   return (
     <section id="about" className="relative z-10 py-16 sm:py-24 lg:py-28">
       <div className="section-shell">
-        <div className="grid gap-7 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12">
           <motion.div
             initial={reveal}
             whileInView={{ opacity: 1, y: 0 }}
@@ -76,7 +76,7 @@ export default function About() {
               transition={{ duration: 0.65, ease }}
               className="film-panel p-6 sm:p-8 lg:p-10"
             >
-              <div className="grid gap-7 md:grid-cols-[0.25fr_0.75fr] md:gap-10">
+              <div className="grid grid-cols-1 gap-7 md:grid-cols-[0.25fr_0.75fr] md:gap-10">
                 <p className="paper-label h-fit text-[#861b17]">My approach</p>
                 <p className="display-type max-w-2xl text-[clamp(1.7rem,3.2vw,3.05rem)] leading-[0.98] text-[#151311]">
                   I turn ambitious ideas into intuitive, high-performing web
@@ -85,7 +85,7 @@ export default function About() {
               </div>
             </motion.article>
 
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {focusAreas.map((item, index) => {
                 const Icon = item.icon;
 
@@ -133,7 +133,7 @@ export default function About() {
                     Learning stays part of the practice.
                   </p>
                 </div>
-                <div className="grid min-w-[min(100%,23rem)] gap-4">
+                <div className="grid w-full min-w-0 gap-4">
                   {education.map((item) => (
                     <div key={item.degree} className="border-t border-[#fbfaf7]/30 pt-4">
                       <p className="text-xs font-black uppercase tracking-[0.14em] text-[#fbfaf7]/62">

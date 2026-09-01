@@ -21,7 +21,7 @@ export default function StackCards() {
   return (
     <section id="skills" className="relative z-10 py-16 sm:py-24 lg:py-28">
       <div className="section-shell">
-        <div className="grid gap-8 lg:grid-cols-[0.74fr_1.26fr] lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.74fr_1.26fr] lg:gap-12">
           <motion.div
             initial={reveal}
             whileInView={{ opacity: 1, y: 0 }}

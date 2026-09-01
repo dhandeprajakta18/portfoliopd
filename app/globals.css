@@ -337,6 +337,12 @@ textarea {
     width: min(100% - 24px, 1280px);
   }
 
+  .section-shell,
+  .section-shell > *,
+  .section-shell .grid > * {
+    min-width: 0;
+  }
+
   .site-ambient::after {
     background: rgba(239, 237, 232, 0.75);
   }
